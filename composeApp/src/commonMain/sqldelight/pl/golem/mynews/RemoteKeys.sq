@@ -1,0 +1,12 @@
+CREATE TABLE RemoteKeys (
+id TEXT PRIMARY KEY NOT NULL,
+category TEXT NOT NULL,
+page INTEGER
+);
+
+
+insertRemoteKey:
+INSERT OR REPLACE INTO RemoteKeys (id, category, page) VALUES ?;
+
+clearKeys:
+DELETE FROM RemoteKeys WHERE category = ?;

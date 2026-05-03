@@ -1,0 +1,22 @@
+CREATE TABLE Article (
+id TEXT PRIMARY KEY NOT NULL,
+title TEXT,
+description TEXT,
+content TEXT,
+url TEXT,
+image TEXT,
+publishedAt TEXT,
+lang TEXT,
+source TEXT
+);
+
+
+getAllForCategory:
+SELECT * FROM Article LEFT JOIN RemoteKeys ON Article.id = RemoteKeys.id WHERE RemoteKeys.category = ? AND RemoteKeys.page <= ? ORDER BY RemoteKeys.page;
+
+deleteArticlesWithoutKeys:
+DELETE FROM Article WHERE id NOT IN (SELECT id FROM RemoteKeys);
+
+
+insertArtice:
+INSERT OR REPLACE INTO Article (id, title, description, content, url, image, publishedAt, lang, source) VALUES ?;

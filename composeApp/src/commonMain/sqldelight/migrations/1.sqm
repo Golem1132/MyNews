@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS SavedArticle (
+id TEXT PRIMARY KEY NOT NULL,
+title TEXT,
+description TEXT,
+content TEXT,
+url TEXT,
+image TEXT,
+publishedAt TEXT,
+lang TEXT,
+source TEXT
+);

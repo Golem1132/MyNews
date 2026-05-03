@@ -1,0 +1,20 @@
+CREATE TABLE SavedArticle (
+id TEXT PRIMARY KEY NOT NULL,
+title TEXT,
+description TEXT,
+content TEXT,
+url TEXT,
+image TEXT,
+publishedAt TEXT,
+lang TEXT,
+source TEXT
+);
+
+insert:
+INSERT OR REPLACE INTO SavedArticle (id, title, description, content, url, image, publishedAt, lang, source) VALUES ?;
+
+exists:
+SELECT COUNT(id) FROM SavedArticle WHERE id = ?;
+
+remove:
+DELETE FROM SavedArticle WHERE id = ?;
