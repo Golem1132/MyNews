@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AppBarWithSearch
@@ -28,6 +29,7 @@ import androidx.compose.material3.SecondaryScrollableTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.material3.rememberSearchBarState
@@ -45,12 +47,20 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.format
+import kotlinx.datetime.format.DateTimeComponents
+import kotlinx.datetime.format.DateTimeFormat
+import kotlinx.datetime.format.Padding
+import kotlinx.datetime.format.byUnicodePattern
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import pl.golem.mynews.ShareManager
 import pl.golem.mynews.component.ArticleWidget
 import pl.golem.mynews.helpers.ScreenUiState
+import pl.golem.mynews.navigation.UserRoute
 import pl.golem.mynews.navigation.WebViewRoute
+import kotlin.time.Instant
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -90,7 +100,23 @@ fun TopHeadlinesScreen(
                         onValueChange = { input ->
                             viewModel.updateQuery(input)
                         },
-                        shape = CircleShape
+                        shape = CircleShape,
+                        trailingIcon = {
+                            if (query.value.isNotBlank())
+                                Icon(
+                                    modifier = Modifier.clickable {
+                                        viewModel.updateQuery("")
+                                    },
+                                    imageVector = Icons.Default.Clear,
+                                    contentDescription = "Clear search bar"
+                                )
+                        },
+                        maxLines = 1,
+                        colors = TextFieldDefaults.colors(
+                            focusedIndicatorColor = Color.Transparent,
+                            unfocusedIndicatorColor = Color.Transparent,
+                            errorIndicatorColor = Color.Transparent
+                        )
                     )
                 },
                 actions = {
@@ -99,9 +125,11 @@ fun TopHeadlinesScreen(
                             .clip(CircleShape)
                             .background(Color.LightGray)
                             .clickable {
-
+                                backstack.add(UserRoute)
                             }
-                    ) {}
+                    ) {
+                        //TODO("ADD USER PHOTO")
+                    }
 
                 }
             )
@@ -167,12 +195,27 @@ fun TopHeadlinesScreen(
                         verticalArrangement = Arrangement.spacedBy(5.dp)
                     ) {
                         items(data.value) { article ->
+                            val dateTime = Instant.parse(article.publishedAt).format(
+                                DateTimeComponents.Format {
+                                    year(Padding.SPACE)
+                                    chars("-")
+                                    monthNumber(Padding.ZERO)
+                                    chars("-")
+                                    day(Padding.ZERO)
+                                    chars(" ")
+                                    hour(Padding.ZERO)
+                                    chars(":")
+                                    minute(Padding.ZERO)
+                                    chars(":")
+                                    second()
+                                }
+                            )
                             ArticleWidget(
                                 article.source.name,
                                 article.image,
                                 article.title,
                                 article.description,
-                                article.publishedAt,
+                                dateTime,
                                 {
                                     viewModel.saved(article.id)
                                 },

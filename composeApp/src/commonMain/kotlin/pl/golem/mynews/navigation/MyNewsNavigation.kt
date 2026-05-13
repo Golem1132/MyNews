@@ -7,3 +7,7 @@ data object TopHeadlinesRoute
 
 @Serializable
 data class WebViewRoute(val url: String)
+
+
+@Serializable
+data object UserRoute

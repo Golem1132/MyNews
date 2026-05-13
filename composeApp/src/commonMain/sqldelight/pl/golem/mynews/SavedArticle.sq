@@ -10,6 +10,9 @@ lang TEXT,
 source TEXT
 );
 
+getAll:
+SELECT * FROM SavedArticle;
+
 insert:
 INSERT OR REPLACE INTO SavedArticle (id, title, description, content, url, image, publishedAt, lang, source) VALUES ?;
 

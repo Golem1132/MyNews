@@ -10,8 +10,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
 import pl.golem.mynews.navigation.TopHeadlinesRoute
+import pl.golem.mynews.navigation.UserRoute
 import pl.golem.mynews.navigation.WebViewRoute
 import pl.golem.mynews.screen.topheadlines.TopHeadlinesScreen
+import pl.golem.mynews.screen.user.UserScreen
 import pl.golem.mynews.screen.webview.WebViewScreen
 
 @Composable
@@ -39,6 +41,12 @@ fun App() {
                                     backStack,
                                     key.url
                                 )
+                            }
+                        }
+
+                        is UserRoute -> {
+                            NavEntry(key) {
+                                UserScreen(backStack)
                             }
                         }
 

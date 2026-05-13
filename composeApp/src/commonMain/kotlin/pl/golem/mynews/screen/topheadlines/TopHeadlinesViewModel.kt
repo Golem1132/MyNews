@@ -76,7 +76,7 @@ class TopHeadlinesViewModel(private val repository: TopHeadlinesRepository) : Vi
                         to = _to.value,
                         q = _query.value,
                         category = _selectedCategory.value,
-                        lang = "pl",
+                        lang = "pl", //TODO("GET USER LANG AND LOCATION")
                         page = _page.value,
                         country = "pl",
                     )) {

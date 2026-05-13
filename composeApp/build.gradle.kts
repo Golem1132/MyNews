@@ -58,6 +58,7 @@ kotlin {
             implementation(libs.koin.compose)
             implementation(libs.koin.viewmodel)
             implementation(libs.jetbrains.navigation3.ui)
+            implementation(libs.kotlinx.datetime)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
